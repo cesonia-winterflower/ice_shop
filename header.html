@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이스 샵 - 헤더</title>
+  <style>
+    /* ===== 기본 리셋 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --mint: #b8f1ec;       /* 민트 */
+      --strawberry: #ffc1d8; /* 딸기 */
+      --vanilla: #fff4d6;    /* 바닐라 */
+      --blueberry: #c9d8ff;  /* 블루베리 */
+      --choco: #8a5a44;      /* 초코 (포인트 텍스트) */
+      --sky: #eafcff;        /* 시원한 하늘색 배경 */
+    }
+
+    body {
+      font-family: "Pretendard", "Segoe UI", "맑은 고딕", sans-serif;
+      /* 더운 날씨를 식혀주는 시원한 그라데이션 배경 */
+      background: linear-gradient(160deg, var(--sky) 0%, #ffffff 60%);
+      min-height: 100vh;
+      color: var(--choco);
+    }
+
+    /* ===== 헤더 전체 ===== */
+    header {
+      background: linear-gradient(
+        90deg,
+        var(--strawberry) 0%,
+        var(--vanilla) 35%,
+        var(--mint) 70%,
+        var(--blueberry) 100%
+      );
+      box-shadow: 0 6px 20px rgba(120, 180, 200, 0.25);
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* ===== 로고 ===== */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      font-size: 40px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    /* 마우스를 올리면 아이스크림 아이콘이 살짝 튀고 흔들림 */
+    .logo:hover .logo-icon {
+      transform: scale(1.25) rotate(-8deg);
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ff7eb3, #6ad7e5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: opacity 0.2s ease;
+    }
+
+    /* 기본 로고(🍦)를 숨겼다가 hover 시 다른 아이스크림(🍨)으로 변경 */
+    .logo .default-icon { display: inline-block; }
+    .logo .ice-icon { display: none; }
+    .logo:hover .default-icon { display: none; }
+    .logo:hover .ice-icon { display: inline-block; }
+
+    /* ===== 검색창 ===== */
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 30px;
+      padding: 8px 18px;
+      box-shadow: 0 4px 12px rgba(150, 190, 210, 0.2);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--mint);
+      box-shadow: 0 6px 18px rgba(120, 215, 229, 0.45);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      padding: 4px 8px;
+      background: transparent;
+      color: var(--choco);
+    }
+
+    .search-box input::placeholder {
+      color: #c4a99c;
+    }
+
+    .search-box button {
+      border: none;
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff;
+      font-size: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .search-box button:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== 메뉴바 ===== */
+    nav.menu {
+      display: flex;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+
+    nav.menu a {
+      text-decoration: none;
+      color: var(--choco);
+      font-weight: 700;
+      font-size: 16px;
+      position: relative;
+      padding: 4px 2px;
+      transition: color 0.2s ease;
+    }
+
+    nav.menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #ff7eb3, #6ad7e5);
+      transition: width 0.25s ease;
+    }
+
+    nav.menu a:hover {
+      color: #ff7eb3;
+    }
+
+    nav.menu a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== 로그인 버튼 ===== */
+    .login-btn {
+      flex-shrink: 0;
+      border: none;
+      background: #ffffff;
+      color: #ff7eb3;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 9px 20px;
+      border-radius: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 150, 190, 0.3);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== 검색 결과 표시 영역 (데모용) ===== */
+    .search-result {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 40px;
+      font-size: 16px;
+      min-height: 24px;
+      color: var(--choco);
+    }
+
+    .search-result strong {
+      color: #ff7eb3;
+    }
+
+    /* 반응형 */
+    @media (max-width: 860px) {
+      .header-inner { flex-wrap: wrap; }
+      .search-box { order: 3; flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <!-- 로고: 기본은 아이스크림(🍦, 푸터와 통일), hover 시 다른 아이스크림으로 변경 -->
+      <div class="logo" title="아이스 샵 홈으로">
+        <span class="logo-icon">
+          <span class="default-icon">🍦</span>
+          <span class="ice-icon">🍨</span>
+        </span>
+        <span class="logo-text">아이스 샵</span>
+      </div>
+
+      <!-- 검색창: 아이스크림 이름 검색 -->
+      <form class="search-box" onsubmit="return doSearch(event)">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="먹고 싶은 아이스크림을 검색해보세요! (예: 민트초코)"
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="검색">🔍</button>
+      </form>
+
+      <!-- 메뉴바 -->
+      <nav class="menu">
+        <a href="#menu">메뉴</a>
+        <a href="#event">이벤트</a>
+        <a href="#store">지점</a>
+        <a href="#franchise">창업문의</a>
+        <a href="#mypage">마이페이지</a>
+      </nav>
+
+      <!-- 로그인 -->
+      <button class="login-btn" onclick="alert('로그인 페이지는 준비 중이에요! 🍨')">로그인</button>
+    </div>
+  </header>
+
+  <!-- 검색 결과 (데모) -->
+  <div class="search-result" id="searchResult"></div>
+
+  <script>
+    // 검색 기능: 입력한 아이스크림 이름을 결과 영역에 표시
+    function doSearch(event) {
+      event.preventDefault();
+      const keyword = document.getElementById("searchInput").value.trim();
+      const resultBox = document.getElementById("searchResult");
+
+      if (keyword === "") {
+        resultBox.innerHTML = "🔍 검색어를 입력해주세요!";
+        return false;
+      }
+
+      resultBox.innerHTML =
+        '🍨 <strong>"' + keyword + '"</strong> (으)로 검색한 결과를 찾고 있어요... (검색 기능 연동 예정)';
+      return false;
+    }
+  </script>
+</body>
+</html>

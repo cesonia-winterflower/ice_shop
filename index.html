@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이스 샵 - 시원한 유기농 아이스크림 천국 🍦</title>
+  <style>
+    /* ========================================================= */
+    /* 공통 (리셋 / 색상 변수 / 바디)                            */
+    /* ========================================================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --mint: #b8f1ec;       /* 민트 */
+      --strawberry: #ffc1d8; /* 딸기 */
+      --vanilla: #fff4d6;    /* 바닐라 */
+      --blueberry: #c9d8ff;  /* 블루베리 */
+      --choco: #8a5a44;      /* 초코 (포인트 텍스트) */
+      --sky: #eafcff;        /* 시원한 하늘색 배경 */
+      /* 푸터용 짙은 색 */
+      --footer-bg: #2b2b3a;
+      --footer-bg2: #232330;
+      --footer-text: #c7c7d4;
+      --footer-muted: #8a8a9c;
+      --footer-line: #3d3d4f;
+    }
+
+    body {
+      font-family: "Pretendard", "Segoe UI", "맑은 고딕", sans-serif;
+      background: linear-gradient(160deg, var(--sky) 0%, #ffffff 60%);
+      min-height: 100vh;
+      color: var(--choco);
+    }
+
+    /* 콘텐츠 공통 타이틀 / 래퍼 */
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      color: #7a99a8;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 56px auto;
+      padding: 0 40px;
+    }
+
+    /* ========================================================= */
+    /* 1) 헤더                                                    */
+    /* ========================================================= */
+    header {
+      background: linear-gradient(
+        90deg,
+        var(--strawberry) 0%,
+        var(--vanilla) 35%,
+        var(--mint) 70%,
+        var(--blueberry) 100%
+      );
+      box-shadow: 0 6px 20px rgba(120, 180, 200, 0.25);
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .logo-icon { font-size: 40px; line-height: 1; transition: transform 0.3s ease; }
+    .logo:hover .logo-icon { transform: scale(1.25) rotate(-8deg); }
+    .logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #ff7eb3, #6ad7e5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* 기본 로고(🍦, 푸터와 통일) → hover 시 다른 아이스크림(🍨) */
+    .logo .default-icon { display: inline-block; }
+    .logo .ice-icon { display: none; }
+    .logo:hover .default-icon { display: none; }
+    .logo:hover .ice-icon { display: inline-block; }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 30px;
+      padding: 8px 18px;
+      box-shadow: 0 4px 12px rgba(150, 190, 210, 0.2);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--mint);
+      box-shadow: 0 6px 18px rgba(120, 215, 229, 0.45);
+    }
+    .search-box input {
+      flex: 1; border: none; outline: none;
+      font-size: 15px; padding: 4px 8px;
+      background: transparent; color: var(--choco);
+    }
+    .search-box input::placeholder { color: #c4a99c; }
+    .search-box button {
+      border: none;
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff; font-size: 16px;
+      width: 38px; height: 38px;
+      border-radius: 50%; cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .search-box button:hover { transform: scale(1.1); }
+
+    nav.menu { display: flex; gap: 22px; flex-shrink: 0; }
+    nav.menu a {
+      text-decoration: none; color: var(--choco);
+      font-weight: 700; font-size: 16px;
+      position: relative; padding: 4px 2px;
+      transition: color 0.2s ease;
+    }
+    nav.menu a::after {
+      content: "";
+      position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, #ff7eb3, #6ad7e5);
+      transition: width 0.25s ease;
+    }
+    nav.menu a:hover { color: #ff7eb3; }
+    nav.menu a:hover::after { width: 100%; }
+
+    .login-btn {
+      flex-shrink: 0; border: none;
+      background: #ffffff; color: #ff7eb3;
+      font-weight: 700; font-size: 15px;
+      padding: 9px 20px; border-radius: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 150, 190, 0.3);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .login-btn:hover {
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff; transform: translateY(-2px);
+    }
+    .search-result {
+      max-width: 1200px; margin: 20px auto 0;
+      padding: 0 40px; font-size: 16px;
+      min-height: 24px; color: var(--choco);
+    }
+    .search-result strong { color: #ff7eb3; }
+
+    /* ========================================================= */
+    /* 2) 배너 (캐러셀)                                           */
+    /* ========================================================= */
+    .banner { max-width: 1200px; margin: 28px auto 0; padding: 0 40px; }
+    .carousel {
+      position: relative; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(140, 190, 210, 0.3);
+    }
+    .slides { display: flex; transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1); }
+    .slide {
+      min-width: 100%; box-sizing: border-box;
+      padding: 48px 56px; display: flex; align-items: center;
+      gap: 40px; min-height: 320px;
+    }
+    .slide.new     { background: linear-gradient(120deg, #ffd9e8 0%, #fff4d6 100%); }
+    .slide.popular { background: linear-gradient(120deg, #d4f3ef 0%, #c9d8ff 100%); }
+    .slide.event   { background: linear-gradient(120deg, #fff0c2 0%, #ffd0e4 60%, #c5e9ff 100%); }
+    .slide-visual {
+      font-size: 130px; line-height: 1; flex-shrink: 0;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+      animation: floaty 3s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    .slide-body { flex: 1; }
+    .slide-tag {
+      display: inline-block; background: #ffffff; color: #ff7eb3;
+      font-weight: 800; font-size: 13px; padding: 6px 14px;
+      border-radius: 20px; margin-bottom: 14px;
+      box-shadow: 0 3px 8px rgba(255, 150, 190, 0.25);
+    }
+    .slide-body h2 { font-size: 30px; margin-bottom: 10px; letter-spacing: -0.5px; }
+    .slide-body p { font-size: 16px; color: #6f8a98; line-height: 1.6; margin-bottom: 18px; }
+
+    /* 배너 안 인기 아이스크림 작은 카드 (콘텐츠1 .ice-card 와 충돌 방지 위해 promo-* 사용) */
+    .promo-cards { display: flex; gap: 16px; flex-wrap: wrap; }
+    .promo-card {
+      background: rgba(255, 255, 255, 0.8); border-radius: 16px;
+      padding: 14px 18px; text-align: center; min-width: 100px;
+      box-shadow: 0 4px 10px rgba(150, 190, 210, 0.2);
+    }
+    .promo-card .face { font-size: 40px; }
+    .promo-card .name { font-weight: 700; font-size: 14px; margin: 6px 0 2px; }
+    .promo-card .price { color: #ff7eb3; font-weight: 800; font-size: 15px; }
+
+    .price-line { font-size: 22px; font-weight: 800; color: var(--choco); }
+    .price-line .old {
+      color: #b0b0b0; text-decoration: line-through;
+      font-size: 16px; font-weight: 600; margin-right: 8px;
+    }
+    .price-line .new { color: #ff5b9c; }
+    .price-line .save-badge {
+      display: inline-block; margin-left: 8px;
+      background: #ffe3ef; color: #ff5b9c;
+      font-size: 13px; font-weight: 700;
+      padding: 4px 12px; border-radius: 14px;
+    }
+    .slide-btn {
+      margin-top: 18px; border: none;
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff; font-weight: 700; font-size: 15px;
+      padding: 11px 26px; border-radius: 26px; cursor: pointer;
+      box-shadow: 0 5px 14px rgba(255, 150, 190, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .slide-btn:hover { transform: translateY(-2px) scale(1.03); }
+    .arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border: none; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85); color: #ff7eb3;
+      font-size: 20px; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      transition: background 0.2s ease; z-index: 5;
+    }
+    .arrow:hover { background: #fff; }
+    .arrow.prev { left: 16px; }
+    .arrow.next { right: 16px; }
+    .dots {
+      position: absolute; bottom: 18px; left: 50%;
+      transform: translateX(-50%); display: flex; gap: 10px; z-index: 5;
+    }
+    .dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6); cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .dot.active { background: #ff7eb3; transform: scale(1.25); }
+
+    /* 배너 아래 이벤트 추천 조합 */
+    .combo-section { max-width: 1200px; margin: 30px auto 60px; padding: 0 40px; }
+    .combo-section h3 { font-size: 22px; margin-bottom: 4px; }
+    .combo-section .combo-sub { color: #7a99a8; font-size: 15px; margin-bottom: 18px; }
+    .combo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+    }
+    .combo-card {
+      background: #ffffff; border-radius: 20px; padding: 22px;
+      box-shadow: 0 6px 18px rgba(150, 190, 210, 0.22);
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .combo-card:hover { transform: translateY(-6px); border-color: var(--mint); }
+    .combo-card .combo-emojis { font-size: 38px; margin-bottom: 10px; }
+    .combo-card .combo-name { font-weight: 800; font-size: 17px; margin-bottom: 6px; }
+    .combo-card .combo-desc { font-size: 14px; color: #7a99a8; margin-bottom: 12px; line-height: 1.5; }
+    .combo-card .combo-price .old {
+      color: #b0b0b0; text-decoration: line-through; font-size: 14px; margin-right: 8px;
+    }
+    .combo-card .combo-price .new { color: #ff5b9c; font-weight: 800; font-size: 19px; }
+    .combo-card .save-badge {
+      display: inline-block; margin-left: 8px;
+      background: #ffe3ef; color: #ff5b9c;
+      font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 12px;
+    }
+
+    /* ========================================================= */
+    /* 3) 콘텐츠 1 - 아이스크림 종류 + 선택                       */
+    /* ========================================================= */
+    .content {
+      max-width: 1200px; margin: 56px auto; padding: 0 40px;
+      display: grid; grid-template-columns: 1fr 320px;
+      gap: 30px; align-items: start;
+    }
+    .ice-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px;
+    }
+    .ice-card {
+      background: #ffffff; border-radius: 22px; padding: 20px 18px;
+      text-align: center; box-shadow: 0 6px 18px rgba(150, 190, 210, 0.22);
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .ice-card:hover { transform: translateY(-6px); box-shadow: 0 12px 26px rgba(150, 190, 210, 0.35); }
+    .ice-card.selected { border-color: #ff7eb3; background: linear-gradient(160deg, #fff5fa 0%, #ffffff 100%); }
+    .ice-card.selected::after {
+      content: "✓ 선택됨"; position: absolute; top: 12px; right: 12px;
+      background: #ff7eb3; color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 12px;
+    }
+    .ice-emoji { font-size: 64px; line-height: 1; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.1)); }
+    .ice-name { font-size: 18px; font-weight: 800; margin: 12px 0 8px; }
+    .ice-info { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #7a99a8; margin-bottom: 14px; }
+    .ice-info .price { font-size: 17px; font-weight: 800; color: #ff5b9c; }
+    .ice-info .meta { display: flex; justify-content: center; gap: 10px; }
+    .select-btn {
+      width: 100%; border: none;
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff; font-weight: 700; font-size: 14px;
+      padding: 10px; border-radius: 16px; cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .select-btn:hover { transform: scale(1.04); }
+    .ice-card.selected .select-btn { background: #ffe3ef; color: #ff5b9c; }
+
+    .cart {
+      background: #ffffff; border-radius: 22px; padding: 22px;
+      box-shadow: 0 8px 22px rgba(150, 190, 210, 0.25);
+      position: sticky; top: 96px;
+    }
+    .cart h3 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .cart .cart-sub { font-size: 13px; color: #7a99a8; margin-bottom: 16px; }
+    .cart-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; min-height: 60px; }
+    .cart-empty { text-align: center; color: #c4a99c; font-size: 14px; padding: 24px 0; }
+    .cart-item { display: flex; align-items: center; gap: 10px; background: #faf7f9; border-radius: 14px; padding: 10px 12px; }
+    .cart-item .ci-emoji { font-size: 26px; }
+    .cart-item .ci-body { flex: 1; }
+    .cart-item .ci-name { font-weight: 700; font-size: 14px; }
+    .cart-item .ci-price { font-size: 13px; color: #ff5b9c; font-weight: 700; }
+    .cart-item .ci-remove {
+      border: none; background: #ffe3ef; color: #ff5b9c;
+      width: 26px; height: 26px; border-radius: 50%;
+      font-size: 15px; cursor: pointer; font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .cart-item .ci-remove:hover { background: #ffccdf; }
+    .cart-total { border-top: 2px dashed #f0dde6; padding-top: 16px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .cart-total .label { font-size: 15px; font-weight: 700; }
+    .cart-total .amount { font-size: 24px; font-weight: 800; color: #ff5b9c; }
+    .cart-count-line { font-size: 13px; color: #7a99a8; text-align: right; margin-bottom: 14px; }
+    .clear-btn {
+      width: 100%; border: none; background: #f4f4f6; color: #8a8a9a;
+      font-weight: 700; font-size: 13px; padding: 10px; border-radius: 14px;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    .clear-btn:hover { background: #ececf0; }
+
+    /* ========================================================= */
+    /* 4) 콘텐츠 2 - 베스트 조합 + 유기농 재료                    */
+    /* ========================================================= */
+    .best-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 60px; }
+    .best-card {
+      position: relative; background: #ffffff; border-radius: 24px;
+      padding: 28px 22px; text-align: center;
+      box-shadow: 0 6px 18px rgba(150, 190, 210, 0.22);
+      border: 3px solid transparent; cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+    }
+    .best-card.rank1 { background: linear-gradient(160deg, #fff3d6 0%, #ffffff 70%); }
+    .best-card.rank2 { background: linear-gradient(160deg, #e4f6f3 0%, #ffffff 70%); }
+    .best-card.rank3 { background: linear-gradient(160deg, #ffe3ee 0%, #ffffff 70%); }
+    .best-grid:hover .best-card { filter: saturate(0.6) opacity(0.7); }
+    .best-grid:hover .best-card:hover {
+      filter: none; transform: translateY(-10px) scale(1.04);
+      border-color: #ff7eb3; box-shadow: 0 16px 32px rgba(255, 126, 179, 0.3); z-index: 2;
+    }
+    .rank-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6); color: #fff;
+      font-weight: 800; font-size: 14px; padding: 6px 18px; border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(255, 150, 190, 0.4); white-space: nowrap;
+    }
+    .best-emojis { font-size: 56px; line-height: 1; margin: 14px 0 12px; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.1)); }
+    .best-name { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .best-desc { font-size: 14px; color: #7a99a8; line-height: 1.6; margin-bottom: 14px; }
+    .best-price .old { color: #b0b0b0; text-decoration: line-through; font-size: 14px; margin-right: 8px; }
+    .best-price .new { color: #ff5b9c; font-weight: 800; font-size: 20px; }
+    .best-tag {
+      display: inline-block; margin-top: 12px; background: #fff; color: #ff7eb3;
+      font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 14px;
+      box-shadow: 0 3px 8px rgba(255, 150, 190, 0.2);
+    }
+    .organic {
+      background: linear-gradient(120deg, #e9f8ec 0%, #eafcff 100%);
+      border-radius: 28px; padding: 40px; box-shadow: 0 8px 24px rgba(150, 200, 180, 0.25);
+    }
+    .organic-head { text-align: center; margin-bottom: 28px; }
+    .organic-head .leaf { font-size: 44px; }
+    .organic-head h2 { font-size: 24px; font-weight: 800; margin: 8px 0 6px; }
+    .organic-head p { color: #6f9a82; font-size: 15px; }
+    .organic-stage { display: flex; justify-content: center; align-items: center; gap: 20px; min-height: 220px; perspective: 800px; }
+    .ingredient {
+      flex-shrink: 0; width: 150px; background: #ffffff; border-radius: 20px;
+      padding: 22px 16px; text-align: center; box-shadow: 0 5px 14px rgba(150, 200, 180, 0.2);
+      opacity: 0.45; transform: scale(0.82);
+      transition: all 0.5s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+    .ingredient.active {
+      opacity: 1; transform: scale(1.12);
+      box-shadow: 0 14px 30px rgba(120, 200, 150, 0.4); border: 2px solid #9fe6b8;
+    }
+    .ingredient .ing-emoji { font-size: 50px; line-height: 1; }
+    .ingredient .ing-name { font-weight: 800; font-size: 16px; margin: 10px 0 6px; }
+    .ingredient .ing-desc { font-size: 12px; color: #7a99a8; line-height: 1.5; }
+    .organic-dots { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+    .o-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(120, 200, 150, 0.35); cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
+    .o-dot.active { background: #5fc486; transform: scale(1.3); }
+
+    /* ========================================================= */
+    /* 5) 콘텐츠 3 - 매장 찾기 + 리뷰                             */
+    /* ========================================================= */
+    .store-area { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; margin-bottom: 64px; }
+    .map {
+      position: relative; border-radius: 24px; overflow: hidden; min-height: 380px;
+      background: linear-gradient(120deg, #d4f1ff 0%, #e9fbf2 100%);
+      box-shadow: 0 8px 22px rgba(150, 190, 210, 0.25);
+    }
+    .map::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(0deg, rgba(255,255,255,0.6) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.6) 2px, transparent 2px);
+      background-size: 60px 60px;
+    }
+    .map-label {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(255, 255, 255, 0.85); padding: 6px 14px; border-radius: 14px;
+      font-size: 13px; font-weight: 700; color: #6f8a98; z-index: 3;
+    }
+    .pin {
+      position: absolute; transform: translate(-50%, -100%);
+      font-size: 32px; cursor: pointer; z-index: 2;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.2));
+    }
+    .pin:hover { transform: translate(-50%, -110%) scale(1.25); }
+    .pin.active { filter: drop-shadow(0 0 8px #ff7eb3); transform: translate(-50%, -115%) scale(1.3); }
+    .pin .pin-name {
+      position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+      background: #ff7eb3; color: #fff; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .pin:hover .pin-name, .pin.active .pin-name { opacity: 1; }
+    .store-search { position: relative; }
+    .search-bar {
+      display: flex; align-items: center; background: #fff;
+      border: 2px solid transparent; border-radius: 18px; padding: 12px 18px;
+      box-shadow: 0 4px 12px rgba(150, 190, 210, 0.2);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-bar:focus-within { border-color: var(--mint); box-shadow: 0 6px 18px rgba(120, 215, 229, 0.45); }
+    .search-bar input { flex: 1; border: none; outline: none; font-size: 15px; background: transparent; color: var(--choco); }
+    .search-bar input::placeholder { color: #c4a99c; }
+    .search-bar .find-near {
+      border: none; background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff; font-weight: 700; font-size: 13px; padding: 8px 14px;
+      border-radius: 14px; cursor: pointer; white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .search-bar .find-near:hover { transform: scale(1.05); }
+    .store-list {
+      list-style: none; margin-top: 14px; background: #fff; border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(150, 190, 210, 0.2); overflow: hidden;
+      max-height: 320px; overflow-y: auto;
+    }
+    .store-item {
+      display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+      border-bottom: 1px solid #f2f0f3; cursor: pointer; transition: background 0.15s ease;
+    }
+    .store-item:last-child { border-bottom: none; }
+    .store-item:hover, .store-item.active { background: #fff3f8; }
+    .store-item .si-icon { font-size: 24px; }
+    .store-item .si-body { flex: 1; }
+    .store-item .si-name { font-weight: 700; font-size: 15px; }
+    .store-item .si-addr { font-size: 12px; color: #7a99a8; margin-top: 2px; }
+    .store-item .si-dist {
+      font-size: 12px; font-weight: 700; color: #ff5b9c;
+      background: #ffe3ef; padding: 4px 10px; border-radius: 12px; white-space: nowrap;
+    }
+    .store-empty { padding: 24px; text-align: center; color: #c4a99c; font-size: 14px; }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .review-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(150, 190, 210, 0.22); cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .review-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(150, 190, 210, 0.35); }
+    .review-photo { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 70px; }
+    .review-body { padding: 16px; }
+    .review-stars { color: #ffb43b; font-size: 14px; margin-bottom: 6px; }
+    .review-text {
+      font-size: 14px; color: #5a6a72; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .review-user { margin-top: 10px; font-size: 12px; color: #a0a0ac; font-weight: 600; }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(60, 50, 55, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 1000;
+      padding: 20px; backdrop-filter: blur(3px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 26px; max-width: 460px; width: 100%;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.3); animation: pop 0.3s ease;
+    }
+    @keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-photo { height: 240px; display: flex; align-items: center; justify-content: center; font-size: 120px; position: relative; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 36px; height: 36px;
+      border: none; border-radius: 50%; background: rgba(255,255,255,0.9);
+      color: #ff5b9c; font-size: 20px; font-weight: 700; cursor: pointer;
+    }
+    .modal-body { padding: 24px; }
+    .modal-stars { color: #ffb43b; font-size: 20px; margin-bottom: 10px; }
+    .modal-text { font-size: 16px; line-height: 1.7; color: #5a6a72; margin-bottom: 16px; }
+    .modal-meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f2f0f3; padding-top: 14px; font-size: 13px; color: #a0a0ac; }
+    .modal-meta .m-user { font-weight: 700; color: var(--choco); }
+    .modal-nav { display: flex; gap: 10px; }
+    .modal-nav button {
+      border: none; background: #fff3f8; color: #ff5b9c; font-weight: 700;
+      font-size: 13px; padding: 8px 14px; border-radius: 12px; cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .modal-nav button:hover { background: #ffe3ef; }
+
+    /* ========================================================= */
+    /* 6) 푸터                                                    */
+    /* ========================================================= */
+    footer {
+      background: linear-gradient(180deg, var(--footer-bg) 0%, var(--footer-bg2) 100%);
+      color: var(--footer-text); padding: 50px 0 24px; font-size: 14px; line-height: 1.7;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px;
+      padding-bottom: 36px; border-bottom: 1px solid var(--footer-line);
+    }
+    .footer-brand .brand-name { font-size: 22px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .footer-brand .brand-slogan { color: var(--footer-muted); font-size: 13px; }
+    .footer-col h4 { color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.3px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 9px; }
+    .footer-col a { color: var(--footer-text); text-decoration: none; transition: color 0.18s ease, padding-left 0.18s ease; position: relative; }
+    .footer-col a:hover { color: #fff; padding-left: 4px; }
+    .footer-col a.privacy { font-weight: 700; color: #e7e7f0; }
+    .cs-phone { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .cs-hours { color: var(--footer-muted); font-size: 13px; margin-bottom: 14px; }
+    .cs-btn {
+      display: inline-block; border: 1px solid var(--footer-line); color: var(--footer-text);
+      text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 13px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .cs-btn:hover { background: #353548; border-color: #50506a; }
+    .sns-links { display: flex; gap: 12px; margin-top: 8px; }
+    .sns-links a {
+      width: 42px; height: 42px; border-radius: 50%; background: #353548;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      text-decoration: none; transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .sns-links a:hover { transform: translateY(-3px); background: #45455c; }
+    .sns-links .label { display: none; }
+    .footer-company { padding: 24px 0 10px; color: var(--footer-muted); font-size: 13px; }
+    .footer-company .company-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
+    .footer-company .company-row span { white-space: nowrap; }
+    .footer-company .company-row b { color: var(--footer-text); font-weight: 600; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; padding-top: 18px; border-top: 1px solid var(--footer-line); margin-top: 12px;
+    }
+    .policy-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .policy-links a { color: var(--footer-muted); text-decoration: none; font-size: 13px; transition: color 0.18s ease; }
+    .policy-links a:hover { color: #fff; }
+    .policy-links a.privacy { color: #e7e7f0; font-weight: 700; }
+    .copyright { color: var(--footer-muted); font-size: 13px; }
+
+    /* ========================================================= */
+    /* 반응형 (통합)                                              */
+    /* ========================================================= */
+    @media (max-width: 860px) {
+      .header-inner { flex-wrap: wrap; }
+      .search-box { order: 3; flex-basis: 100%; }
+      .slide { flex-direction: column; text-align: center; padding: 36px 24px; }
+      .slide-visual { font-size: 90px; }
+      .content { grid-template-columns: 1fr; }
+      .cart { position: static; }
+      .best-grid { grid-template-columns: 1fr; }
+      .organic-stage { gap: 8px; }
+      .ingredient { width: 120px; }
+      .store-area { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== 1) 헤더 ===================== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo" title="아이스 샵 홈으로">
+        <span class="logo-icon">
+          <span class="default-icon">🍦</span>
+          <span class="ice-icon">🍨</span>
+        </span>
+        <span class="logo-text">아이스 샵</span>
+      </div>
+      <form class="search-box" onsubmit="return doSearch(event)">
+        <input type="text" id="searchInput"
+          placeholder="먹고 싶은 아이스크림을 검색해보세요! (예: 민트초코)" autocomplete="off" />
+        <button type="submit" aria-label="검색">🔍</button>
+      </form>
+      <nav class="menu">
+        <a href="#menu">메뉴</a>
+        <a href="#event">이벤트</a>
+        <a href="#store">지점</a>
+        <a href="#franchise">창업문의</a>
+        <a href="#mypage">마이페이지</a>
+      </nav>
+      <button class="login-btn" onclick="alert('로그인 페이지는 준비 중이에요! 🍨')">로그인</button>
+    </div>
+  </header>
+  <div class="search-result" id="searchResult"></div>
+
+  <!-- ===================== 2) 배너 ===================== -->
+  <section class="banner" id="event">
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <div class="slide new">
+          <div class="slide-visual">🍦</div>
+          <div class="slide-body">
+            <span class="slide-tag">✨ NEW 신상품</span>
+            <h2>구름솜사탕 소프트콘</h2>
+            <p>입에서 사르르 녹는 구름처럼 부드러운 신상 소프트콘!<br>달콤한 솜사탕 향이 더위를 싹 날려줘요.</p>
+            <div class="price-line"><span class="new">3,800원</span></div>
+            <button class="slide-btn">신상품 보러가기 🍦</button>
+          </div>
+        </div>
+        <div class="slide popular">
+          <div class="slide-visual">🍨</div>
+          <div class="slide-body">
+            <span class="slide-tag">🔥 인기 BEST</span>
+            <h2>변함없는 인기 메뉴 TOP 3</h2>
+            <p>아이스 샵 단골손님들이 가장 사랑하는 스테디셀러를 만나보세요!</p>
+            <div class="promo-cards">
+              <div class="promo-card"><div class="face">🍫</div><div class="name">초코퐁당</div><div class="price">3,200원</div></div>
+              <div class="promo-card"><div class="face">🍓</div><div class="name">딸기우유바</div><div class="price">2,800원</div></div>
+              <div class="promo-card"><div class="face">🍃</div><div class="name">민트초코컵</div><div class="price">3,500원</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="slide event">
+          <div class="slide-visual">🎉</div>
+          <div class="slide-body">
+            <span class="slide-tag">🎁 EVENT 할인</span>
+            <h2>3종류 이상 구매하면 20% 할인!</h2>
+            <p>좋아하는 아이스크림을 골라 담아보세요.<br>3개 이상 함께 구매하면 자동으로 할인이 적용돼요!</p>
+            <div class="price-line">
+              <span class="old">9,500원</span>
+              <span class="new">7,600원</span>
+              <span class="save-badge">1,900원 할인 🎈</span>
+            </div>
+            <button class="slide-btn">이벤트 참여하기 🎉</button>
+          </div>
+        </div>
+      </div>
+      <button class="arrow prev" onclick="moveSlide(-1)" aria-label="이전">‹</button>
+      <button class="arrow next" onclick="moveSlide(1)" aria-label="다음">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section class="combo-section">
+    <h3>🍧 이벤트 추천 조합 (3종 세트)</h3>
+    <p class="combo-sub">3종류 이상 구매 시 20% 할인! 아래 추천 조합으로 더 알뜰하게 즐겨보세요.</p>
+    <div class="combo-grid">
+      <div class="combo-card">
+        <div class="combo-emojis">🍫🍓🍃</div>
+        <div class="combo-name">달콤상큼 베스트 세트</div>
+        <div class="combo-desc">초코퐁당 + 딸기우유바 + 민트초코컵<br>인기 1·2·3위를 한 번에!</div>
+        <div class="combo-price"><span class="old">9,500원</span><span class="new">7,600원</span><span class="save-badge">20% ↓</span></div>
+      </div>
+      <div class="combo-card">
+        <div class="combo-emojis">🍦🍨🍧</div>
+        <div class="combo-name">시원시원 쿨링 세트</div>
+        <div class="combo-desc">구름솜사탕콘 + 초코퐁당 + 빙수컵<br>더위 사냥용 조합!</div>
+        <div class="combo-price"><span class="old">10,500원</span><span class="new">8,400원</span><span class="save-badge">20% ↓</span></div>
+      </div>
+      <div class="combo-card">
+        <div class="combo-emojis">🍓🍒🍑</div>
+        <div class="combo-name">과일파티 세트</div>
+        <div class="combo-desc">딸기우유바 + 체리소르베 + 복숭아바<br>상큼함이 가득!</div>
+        <div class="combo-price"><span class="old">8,900원</span><span class="new">7,120원</span><span class="save-badge">20% ↓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3) 콘텐츠1 - 아이스크림 종류 ===================== -->
+  <div class="content" id="menu">
+    <div class="menu-area">
+      <h2 class="section-title">🍨 구매 가능한 아이스크림</h2>
+      <p class="section-sub">마음에 드는 아이스크림을 선택해보세요! 선택한 메뉴는 오른쪽 목록에 담겨요.</p>
+      <div class="ice-grid" id="iceGrid"></div>
+    </div>
+    <aside class="cart">
+      <h3>🛒 선택한 아이스크림</h3>
+      <p class="cart-sub">선택한 메뉴와 총 가격이 표시됩니다.</p>
+      <ul class="cart-list" id="cartList"></ul>
+      <div class="cart-total">
+        <span class="label">총 가격</span>
+        <span class="amount" id="totalPrice">0원</span>
+      </div>
+      <p class="cart-count-line" id="countLine">선택한 아이스크림 0개</p>
+      <button class="clear-btn" onclick="clearAll()">전체 선택 취소 🗑️</button>
+    </aside>
+  </div>
+
+  <!-- ===================== 4) 콘텐츠2 - 베스트 조합 + 유기농 ===================== -->
+  <div class="container" id="best">
+    <h2 class="section-title">🏆 이달의 베스트 아이스크림 조합 TOP 3</h2>
+    <p class="section-sub">이번 달 손님들이 가장 많이 찾은 인기 조합! 마우스를 올리면 자세히 보여요.</p>
+    <div class="best-grid">
+      <div class="best-card rank1">
+        <span class="rank-badge">🥇 1위</span>
+        <div class="best-emojis">🍫🍓🍃</div>
+        <div class="best-name">달콤상큼 베스트 세트</div>
+        <div class="best-desc">초코퐁당 + 딸기우유바 + 민트초코컵<br>달콤함과 상큼함의 환상 조합!</div>
+        <div class="best-price"><span class="old">9,500원</span><span class="new">7,600원</span></div>
+        <div class="best-tag">🔥 이번 달 1,240개 판매</div>
+      </div>
+      <div class="best-card rank2">
+        <span class="rank-badge">🥈 2위</span>
+        <div class="best-emojis">🍦🍨🍧</div>
+        <div class="best-name">시원시원 쿨링 세트</div>
+        <div class="best-desc">구름솜사탕콘 + 초코퐁당 + 빙수컵<br>더위를 싹 날려주는 쿨링 조합!</div>
+        <div class="best-price"><span class="old">10,500원</span><span class="new">8,400원</span></div>
+        <div class="best-tag">❄️ 이번 달 980개 판매</div>
+      </div>
+      <div class="best-card rank3">
+        <span class="rank-badge">🥉 3위</span>
+        <div class="best-emojis">🍓🍒🍑</div>
+        <div class="best-name">과일파티 세트</div>
+        <div class="best-desc">딸기우유바 + 체리소르베 + 복숭아바<br>상큼한 과일이 가득한 조합!</div>
+        <div class="best-price"><span class="old">8,900원</span><span class="new">7,120원</span></div>
+        <div class="best-tag">🍒 이번 달 760개 판매</div>
+      </div>
+    </div>
+
+    <section class="organic">
+      <div class="organic-head">
+        <div class="leaf">🌱</div>
+        <h2>아이스 샵은 100% 유기농 재료만 사용해요</h2>
+        <p>건강하고 안심할 수 있는 자연 그대로의 재료로 만듭니다.</p>
+      </div>
+      <div class="organic-stage" id="organicStage"></div>
+      <div class="organic-dots" id="organicDots"></div>
+    </section>
+  </div>
+
+  <!-- ===================== 5) 콘텐츠3 - 매장 찾기 + 리뷰 ===================== -->
+  <div class="container" id="store">
+    <h2 class="section-title">📍 가까운 아이스 샵 매장 찾기</h2>
+    <p class="section-sub">지도에서 지점을 확인하고, 검색창으로 원하는 지점을 찾아보세요!</p>
+    <div class="store-area">
+      <div class="map" id="map">
+        <span class="map-label">🗺️ 아이스 샵 지점 지도</span>
+      </div>
+      <div class="store-search">
+        <div class="search-bar">
+          <input type="text" id="storeInput" placeholder="지점 이름이나 지역으로 검색 (예: 강남)" autocomplete="off" />
+          <button class="find-near" onclick="findNear()">📡 가까운 지점</button>
+        </div>
+        <ul class="store-list" id="storeList"></ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">💬 방문 손님들의 리뷰</h2>
+    <p class="section-sub">리뷰를 클릭하면 크게 확대해서 자세히 볼 수 있어요!</p>
+    <div class="review-grid" id="reviewGrid"></div>
+  </div>
+
+  <!-- 리뷰 확대 모달 -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-photo" id="modalPhoto">
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stars" id="modalStars"></div>
+        <p class="modal-text" id="modalText"></p>
+        <div class="modal-meta">
+          <span class="m-user" id="modalUser"></span>
+          <div class="modal-nav">
+            <button onclick="prevReview()">‹ 이전</button>
+            <button onclick="nextReview()">다음 ›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 6) 푸터 ===================== -->
+  <footer id="franchise">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-name">🍦 아이스 샵</div>
+          <p class="brand-slogan">더운 날씨를 시원하게 식혀주는<br>유기농 아이스크림 전문점</p>
+          <div class="sns-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" title="인스타그램">📷<span class="label">인스타그램</span></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" title="유튜브">▶️<span class="label">유튜브</span></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" title="트위터">🐦<span class="label">트위터</span></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#menu">아이스크림 메뉴</a></li>
+            <li><a href="#event">이벤트</a></li>
+            <li><a href="#best">이달의 베스트</a></li>
+            <li><a href="#store">매장 찾기</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>이용 안내</h4>
+          <ul>
+            <li><a href="#notice">공지사항</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+            <li><a href="#terms">이용약관</a></li>
+            <li><a href="#privacy" class="privacy">개인정보처리방침</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>고객센터</h4>
+          <div class="cs-phone">📞 1588-0209</div>
+          <p class="cs-hours">평일 09:00 ~ 18:00<br>(점심 12:00 ~ 13:00 / 주말·공휴일 휴무)</p>
+          <a href="#cs" class="cs-btn">1:1 문의하기 →</a>
+        </div>
+      </div>
+      <div class="footer-company">
+        <div class="company-row">
+          <span><b>상호명</b> (주)아이스 샵</span>
+          <span><b>대표자</b> 김아이스</span>
+          <span><b>사업자등록번호</b> 123-45-67890</span>
+        </div>
+        <div class="company-row">
+          <span><b>주소</b> 서울특별시 강남구 테헤란로 123, 아이스타워 5층</span>
+          <span><b>이메일</b> help@iceshop.co.kr</span>
+        </div>
+        <div class="company-row">
+          <span><b>통신판매업신고</b> 제2026-서울강남-0209호</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="policy-links">
+          <a href="#terms">이용약관</a>
+          <a href="#privacy" class="privacy">개인정보처리방침</a>
+          <a href="#youth">청소년보호정책</a>
+          <a href="#cs">고객센터</a>
+        </div>
+        <div class="copyright">© 2026 ICE SHOP. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============ 헤더: 검색 ============ */
+    (function () {
+      function doSearch(event) {
+        event.preventDefault();
+        const keyword = document.getElementById("searchInput").value.trim();
+        const resultBox = document.getElementById("searchResult");
+        if (keyword === "") {
+          resultBox.innerHTML = "🔍 검색어를 입력해주세요!";
+          return false;
+        }
+        resultBox.innerHTML =
+          '🍨 <strong>"' + keyword + '"</strong> (으)로 검색한 결과를 찾고 있어요... (검색 기능 연동 예정)';
+        return false;
+      }
+      Object.assign(window, { doSearch });
+    })();
+
+    /* ============ 배너: 자동 슬라이드 캐러셀 ============ */
+    (function () {
+      const slidesEl = document.getElementById("slides");
+      const totalSlides = slidesEl.children.length;
+      const dotsEl = document.getElementById("dots");
+      let current = 0;
+      let autoTimer = null;
+
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dot.onclick = () => goToSlide(i);
+        dotsEl.appendChild(dot);
+      }
+      const dots = dotsEl.querySelectorAll(".dot");
+
+      function render() {
+        slidesEl.style.transform = "translateX(-" + current * 100 + "%)";
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+      function goToSlide(index) { current = (index + totalSlides) % totalSlides; render(); restartAuto(); }
+      function moveSlide(step) { goToSlide(current + step); }
+      function startAuto() { autoTimer = setInterval(() => { current = (current + 1) % totalSlides; render(); }, 4000); }
+      function restartAuto() { clearInterval(autoTimer); startAuto(); }
+
+      startAuto();
+      const carousel = document.querySelector(".carousel");
+      carousel.addEventListener("mouseenter", () => clearInterval(autoTimer));
+      carousel.addEventListener("mouseleave", startAuto);
+
+      Object.assign(window, { moveSlide });
+    })();
+
+    /* ============ 콘텐츠1: 아이스크림 선택 ============ */
+    (function () {
+      const iceCreams = [
+        { id: "choco",      emoji: "🍫", name: "초코퐁당",     price: 3200, kcal: 250, volume: 120 },
+        { id: "strawberry", emoji: "🍓", name: "딸기우유바",   price: 2800, kcal: 180, volume: 90  },
+        { id: "mint",       emoji: "🍃", name: "민트초코컵",   price: 3500, kcal: 230, volume: 130 },
+        { id: "vanilla",    emoji: "🍦", name: "구름솜사탕콘", price: 3800, kcal: 290, volume: 140 },
+        { id: "cherry",     emoji: "🍒", name: "체리소르베",   price: 3300, kcal: 160, volume: 110 },
+        { id: "peach",      emoji: "🍑", name: "복숭아바",     price: 3000, kcal: 175, volume: 95  },
+        { id: "blueberry",  emoji: "🫐", name: "블루베리컵",   price: 3600, kcal: 200, volume: 125 },
+        { id: "matcha",     emoji: "🍵", name: "녹차아이스",   price: 3400, kcal: 210, volume: 120 },
+      ];
+      const selected = new Set();
+      const iceGrid = document.getElementById("iceGrid");
+      const cartList = document.getElementById("cartList");
+      const totalPriceEl = document.getElementById("totalPrice");
+      const countLine = document.getElementById("countLine");
+
+      function won(n) { return n.toLocaleString("ko-KR") + "원"; }
+
+      function renderCards() {
+        iceGrid.innerHTML = "";
+        iceCreams.forEach((ice) => {
+          const isSel = selected.has(ice.id);
+          const card = document.createElement("div");
+          card.className = "ice-card" + (isSel ? " selected" : "");
+          card.innerHTML =
+            '<div class="ice-emoji">' + ice.emoji + '</div>' +
+            '<div class="ice-name">' + ice.name + '</div>' +
+            '<div class="ice-info">' +
+              '<span class="price">' + won(ice.price) + '</span>' +
+              '<span class="meta">🔥 ' + ice.kcal + 'kcal · 🥤 ' + ice.volume + 'ml</span>' +
+            '</div>' +
+            '<button class="select-btn">' + (isSel ? '선택 취소' : '선택하기 +') + '</button>';
+          card.querySelector(".select-btn").onclick = () => toggleSelect(ice.id);
+          iceGrid.appendChild(card);
+        });
+      }
+      function toggleSelect(id) {
+        if (selected.has(id)) selected.delete(id); else selected.add(id);
+        renderCards(); renderCart();
+      }
+      function renderCart() {
+        cartList.innerHTML = "";
+        if (selected.size === 0) {
+          cartList.innerHTML = '<li class="cart-empty">아직 선택한 아이스크림이 없어요 🍦</li>';
+        } else {
+          iceCreams.filter((ice) => selected.has(ice.id)).forEach((ice) => {
+            const li = document.createElement("li");
+            li.className = "cart-item";
+            li.innerHTML =
+              '<span class="ci-emoji">' + ice.emoji + '</span>' +
+              '<div class="ci-body"><div class="ci-name">' + ice.name + '</div>' +
+              '<div class="ci-price">' + won(ice.price) + '</div></div>' +
+              '<button class="ci-remove" title="선택 취소">×</button>';
+            li.querySelector(".ci-remove").onclick = () => toggleSelect(ice.id);
+            cartList.appendChild(li);
+          });
+        }
+        const total = iceCreams.filter((ice) => selected.has(ice.id)).reduce((s, ice) => s + ice.price, 0);
+        totalPriceEl.textContent = won(total);
+        countLine.textContent = "선택한 아이스크림 " + selected.size + "개";
+      }
+      function clearAll() {
+        if (selected.size === 0) return;
+        selected.clear(); renderCards(); renderCart();
+      }
+      renderCards(); renderCart();
+      Object.assign(window, { clearAll });
+    })();
+
+    /* ============ 콘텐츠2: 유기농 재료 슬라이드 ============ */
+    (function () {
+      const ingredients = [
+        { emoji: "🥛", name: "유기농 우유",   desc: "초원에서 자란 젖소의 신선한 유기농 우유" },
+        { emoji: "🍓", name: "유기농 딸기",   desc: "농약 없이 키운 새콤달콤 제철 딸기" },
+        { emoji: "🍫", name: "유기농 카카오", desc: "공정무역 인증 100% 유기농 카카오" },
+        { emoji: "🍃", name: "유기농 민트",   desc: "직접 재배한 향긋한 페퍼민트 잎" },
+        { emoji: "🍯", name: "유기농 꿀",     desc: "자연 그대로의 천연 유기농 벌꿀" },
+        { emoji: "🥥", name: "유기농 코코넛", desc: "열대 농장의 고소한 유기농 코코넛" },
+      ];
+      const stage = document.getElementById("organicStage");
+      const dotsBox = document.getElementById("organicDots");
+      let activeIndex = 0;
+      let timer = null;
+      const VISIBLE = 5;
+
+      ingredients.forEach((ing, i) => {
+        const dot = document.createElement("span");
+        dot.className = "o-dot" + (i === 0 ? " active" : "");
+        dot.onclick = () => goTo(i);
+        dotsBox.appendChild(dot);
+      });
+      const dots = dotsBox.querySelectorAll(".o-dot");
+
+      function render() {
+        stage.innerHTML = "";
+        const half = Math.floor(VISIBLE / 2);
+        for (let offset = -half; offset <= half; offset++) {
+          const idx = (activeIndex + offset + ingredients.length) % ingredients.length;
+          const ing = ingredients[idx];
+          const el = document.createElement("div");
+          el.className = "ingredient" + (offset === 0 ? " active" : "");
+          el.innerHTML =
+            '<div class="ing-emoji">' + ing.emoji + '</div>' +
+            '<div class="ing-name">' + ing.name + '</div>' +
+            '<div class="ing-desc">' + ing.desc + '</div>';
+          stage.appendChild(el);
+        }
+        dots.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
+      }
+      function goTo(i) { activeIndex = (i + ingredients.length) % ingredients.length; render(); restart(); }
+      function start() { timer = setInterval(() => { activeIndex = (activeIndex + 1) % ingredients.length; render(); }, 2500); }
+      function restart() { clearInterval(timer); start(); }
+
+      render(); start();
+      stage.addEventListener("mouseenter", () => clearInterval(timer));
+      stage.addEventListener("mouseleave", start);
+    })();
+
+    /* ============ 콘텐츠3: 매장 찾기 + 리뷰 ============ */
+    (function () {
+      const stores = [
+        { name: "강남점", addr: "서울 강남구 테헤란로 123", dist: "0.4km", x: 35, y: 40 },
+        { name: "홍대점", addr: "서울 마포구 양화로 45",   dist: "1.2km", x: 62, y: 28 },
+        { name: "잠실점", addr: "서울 송파구 올림픽로 78", dist: "2.1km", x: 78, y: 62 },
+        { name: "연남점", addr: "서울 마포구 동교로 99",   dist: "1.5km", x: 22, y: 70 },
+        { name: "성수점", addr: "서울 성동구 성수일로 12", dist: "1.8km", x: 50, y: 55 },
+      ];
+      const map = document.getElementById("map");
+      const storeList = document.getElementById("storeList");
+      const storeInput = document.getElementById("storeInput");
+
+      function renderPins(activeName) {
+        map.querySelectorAll(".pin").forEach((p) => p.remove());
+        stores.forEach((s) => {
+          const pin = document.createElement("div");
+          pin.className = "pin" + (s.name === activeName ? " active" : "");
+          pin.style.left = s.x + "%";
+          pin.style.top = s.y + "%";
+          pin.innerHTML = '🍦<span class="pin-name">' + s.name + '</span>';
+          pin.onclick = () => selectStore(s.name);
+          map.appendChild(pin);
+        });
+      }
+      function renderStoreList(keyword, activeName) {
+        const kw = (keyword || "").trim();
+        const filtered = stores.filter((s) => s.name.includes(kw) || s.addr.includes(kw));
+        storeList.innerHTML = "";
+        if (filtered.length === 0) {
+          storeList.innerHTML = '<li class="store-empty">검색 결과가 없어요 🥲</li>';
+          return;
+        }
+        filtered.forEach((s) => {
+          const li = document.createElement("li");
+          li.className = "store-item" + (s.name === activeName ? " active" : "");
+          li.innerHTML =
+            '<span class="si-icon">🍦</span>' +
+            '<div class="si-body"><div class="si-name">' + s.name + '</div>' +
+            '<div class="si-addr">' + s.addr + '</div></div>' +
+            '<span class="si-dist">' + s.dist + '</span>';
+          li.onclick = () => selectStore(s.name);
+          storeList.appendChild(li);
+        });
+      }
+      function selectStore(name) { renderPins(name); renderStoreList(storeInput.value, name); }
+      function findNear() {
+        const nearest = [...stores].sort((a, b) => parseFloat(a.dist) - parseFloat(b.dist))[0];
+        storeInput.value = "";
+        selectStore(nearest.name);
+        alert("📡 가장 가까운 지점은 '" + nearest.name + "' (" + nearest.dist + ") 입니다!");
+      }
+      storeInput.addEventListener("input", () => renderStoreList(storeInput.value, null));
+
+      const reviews = [
+        { emoji: "🍓", bg: "linear-gradient(135deg,#ffd9e8,#fff4d6)", stars: 5, text: "딸기우유바 진짜 인생 아이스크림이에요! 자연 그대로의 딸기맛이 가득해서 더운 여름에 최고였어요.", user: "딸기러버 · 강남점" },
+        { emoji: "🍫", bg: "linear-gradient(135deg,#e8d3c4,#fff4d6)", stars: 5, text: "초코퐁당 너무 진하고 부드러워요. 유기농 카카오라서 그런지 끝맛이 깔끔합니다.", user: "초코홀릭 · 홍대점" },
+        { emoji: "🍃", bg: "linear-gradient(135deg,#d4f3ef,#c9d8ff)", stars: 4, text: "민트초코컵 시원하고 상쾌해요! 민트향이 인공적이지 않고 은은해서 좋았어요.", user: "민초단 · 잠실점" },
+        { emoji: "🍦", bg: "linear-gradient(135deg,#fff4d6,#ffd9e8)", stars: 5, text: "구름솜사탕콘 정말 구름처럼 부드러워요. 아이들이 너무 좋아해서 또 방문했습니다!", user: "두아이맘 · 연남점" },
+        { emoji: "🍒", bg: "linear-gradient(135deg,#ffe3ee,#ffd0e4)", stars: 4, text: "체리소르베 상큼함이 폭발해요. 칼로리도 낮아서 부담 없이 즐길 수 있어 좋아요.", user: "다이어터 · 성수점" },
+        { emoji: "🍑", bg: "linear-gradient(135deg,#ffe9d6,#fff4d6)", stars: 5, text: "복숭아바 향이 진짜 복숭아 그 자체! 매장도 시원하고 직원분들도 친절했어요.", user: "복숭아킬러 · 강남점" },
+      ];
+      const reviewGrid = document.getElementById("reviewGrid");
+      let currentReview = 0;
+      function starStr(n) { return "★".repeat(n) + "☆".repeat(5 - n); }
+
+      reviews.forEach((r, i) => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML =
+          '<div class="review-photo" style="background:' + r.bg + '">' + r.emoji + '</div>' +
+          '<div class="review-body"><div class="review-stars">' + starStr(r.stars) + '</div>' +
+          '<p class="review-text">' + r.text + '</p>' +
+          '<div class="review-user">' + r.user + '</div></div>';
+        card.onclick = () => openModal(i);
+        reviewGrid.appendChild(card);
+      });
+
+      const modalOverlay = document.getElementById("modalOverlay");
+      const modalPhoto = document.getElementById("modalPhoto");
+      const modalStars = document.getElementById("modalStars");
+      const modalText = document.getElementById("modalText");
+      const modalUser = document.getElementById("modalUser");
+
+      function openModal(i) {
+        currentReview = i;
+        const r = reviews[i];
+        modalPhoto.style.background = r.bg;
+        modalPhoto.innerHTML = '<button class="modal-close" onclick="closeModal()">×</button>' + r.emoji;
+        modalStars.textContent = starStr(r.stars);
+        modalText.textContent = '"' + r.text + '"';
+        modalUser.textContent = "✍️ " + r.user;
+        modalOverlay.classList.add("open");
+      }
+      function closeModal() { modalOverlay.classList.remove("open"); }
+      function closeModalOutside(e) { if (e.target === modalOverlay) closeModal(); }
+      function prevReview() { openModal((currentReview - 1 + reviews.length) % reviews.length); }
+      function nextReview() { openModal((currentReview + 1) % reviews.length); }
+      document.addEventListener("keydown", (e) => {
+        if (!modalOverlay.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") prevReview();
+        if (e.key === "ArrowRight") nextReview();
+      });
+
+      renderPins(null);
+      renderStoreList("", null);
+      Object.assign(window, { findNear, closeModal, closeModalOutside, prevReview, nextReview });
+    })();
+  </script>
+</body>
+</html>

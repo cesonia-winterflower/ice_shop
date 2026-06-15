@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이스 샵 - 아이스크림 종류</title>
+  <style>
+    /* ===== 기본 리셋 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --mint: #b8f1ec;       /* 민트 */
+      --strawberry: #ffc1d8; /* 딸기 */
+      --vanilla: #fff4d6;    /* 바닐라 */
+      --blueberry: #c9d8ff;  /* 블루베리 */
+      --choco: #8a5a44;      /* 초코 (포인트 텍스트) */
+      --sky: #eafcff;        /* 시원한 하늘색 배경 */
+    }
+
+    body {
+      font-family: "Pretendard", "Segoe UI", "맑은 고딕", sans-serif;
+      /* 헤더·배너와 어울리는 시원한 그라데이션 배경 */
+      background: linear-gradient(160deg, var(--sky) 0%, #ffffff 60%);
+      min-height: 100vh;
+      color: var(--choco);
+      padding: 40px 0 60px;
+    }
+
+    /* ===== 레이아웃 (좌: 메뉴 목록 / 우: 선택 목록) ===== */
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      color: #7a99a8;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    /* ===== 아이스크림 카드 그리드 ===== */
+    .ice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .ice-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(150, 190, 210, 0.22);
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .ice-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 26px rgba(150, 190, 210, 0.35);
+    }
+    /* 선택된 카드 강조 */
+    .ice-card.selected {
+      border-color: #ff7eb3;
+      background: linear-gradient(160deg, #fff5fa 0%, #ffffff 100%);
+    }
+    .ice-card.selected::after {
+      content: "✓ 선택됨";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ff7eb3;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    .ice-emoji {
+      font-size: 64px;
+      line-height: 1;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.1));
+    }
+    .ice-name {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 12px 0 8px;
+    }
+
+    /* 정보 (가격/칼로리/양) */
+    .ice-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: #7a99a8;
+      margin-bottom: 14px;
+    }
+    .ice-info .price {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ff5b9c;
+    }
+    .ice-info .meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .select-btn {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .select-btn:hover { transform: scale(1.04); }
+    .ice-card.selected .select-btn {
+      background: #ffe3ef;
+      color: #ff5b9c;
+    }
+
+    /* ===== 우측 선택 목록 (장바구니) ===== */
+    .cart {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(150, 190, 210, 0.25);
+      position: sticky;
+      top: 30px;
+    }
+    .cart h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .cart .cart-sub {
+      font-size: 13px;
+      color: #7a99a8;
+      margin-bottom: 16px;
+    }
+
+    .cart-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      min-height: 60px;
+    }
+    .cart-empty {
+      text-align: center;
+      color: #c4a99c;
+      font-size: 14px;
+      padding: 24px 0;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #faf7f9;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .cart-item .ci-emoji { font-size: 26px; }
+    .cart-item .ci-body { flex: 1; }
+    .cart-item .ci-name { font-weight: 700; font-size: 14px; }
+    .cart-item .ci-price { font-size: 13px; color: #ff5b9c; font-weight: 700; }
+    .cart-item .ci-remove {
+      border: none;
+      background: #ffe3ef;
+      color: #ff5b9c;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .cart-item .ci-remove:hover { background: #ffccdf; }
+
+    .cart-total {
+      border-top: 2px dashed #f0dde6;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .cart-total .label { font-size: 15px; font-weight: 700; }
+    .cart-total .amount { font-size: 24px; font-weight: 800; color: #ff5b9c; }
+    .cart-count-line {
+      font-size: 13px;
+      color: #7a99a8;
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .clear-btn {
+      width: 100%;
+      border: none;
+      background: #f4f4f6;
+      color: #8a8a9a;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .clear-btn:hover { background: #ececf0; }
+
+    /* 반응형 */
+    @media (max-width: 860px) {
+      .content { grid-template-columns: 1fr; }
+      .cart { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <!-- ===== 좌측: 아이스크림 종류 목록 ===== -->
+    <div class="menu-area">
+      <h2 class="section-title">🍨 구매 가능한 아이스크림</h2>
+      <p class="section-sub">마음에 드는 아이스크림을 선택해보세요! 선택한 메뉴는 오른쪽 목록에 담겨요.</p>
+      <div class="ice-grid" id="iceGrid"><!-- JS로 카드 생성 --></div>
+    </div>
+
+    <!-- ===== 우측: 선택 목록 (장바구니) ===== -->
+    <aside class="cart">
+      <h3>🛒 선택한 아이스크림</h3>
+      <p class="cart-sub">선택한 메뉴와 총 가격이 표시됩니다.</p>
+      <ul class="cart-list" id="cartList"></ul>
+
+      <div class="cart-total">
+        <span class="label">총 가격</span>
+        <span class="amount" id="totalPrice">0원</span>
+      </div>
+      <p class="cart-count-line" id="countLine">선택한 아이스크림 0개</p>
+
+      <button class="clear-btn" onclick="clearAll()">전체 선택 취소 🗑️</button>
+    </aside>
+  </div>
+
+  <script>
+    // ===== 아이스크림 데이터 (그림/가격/칼로리/양) =====
+    const iceCreams = [
+      { id: "choco",      emoji: "🍫", name: "초코퐁당",     price: 3200, kcal: 250, volume: 120 },
+      { id: "strawberry", emoji: "🍓", name: "딸기우유바",   price: 2800, kcal: 180, volume: 90  },
+      { id: "mint",       emoji: "🍃", name: "민트초코컵",   price: 3500, kcal: 230, volume: 130 },
+      { id: "vanilla",    emoji: "🍦", name: "구름솜사탕콘", price: 3800, kcal: 290, volume: 140 },
+      { id: "cherry",     emoji: "🍒", name: "체리소르베",   price: 3300, kcal: 160, volume: 110 },
+      { id: "peach",      emoji: "🍑", name: "복숭아바",     price: 3000, kcal: 175, volume: 95  },
+      { id: "blueberry",  emoji: "🫐", name: "블루베리컵",   price: 3600, kcal: 200, volume: 125 },
+      { id: "matcha",     emoji: "🍵", name: "녹차아이스",   price: 3400, kcal: 210, volume: 120 },
+    ];
+
+    // 선택된 아이스크림 id 목록
+    const selected = new Set();
+
+    const iceGrid = document.getElementById("iceGrid");
+    const cartList = document.getElementById("cartList");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const countLine = document.getElementById("countLine");
+
+    // 숫자 → "3,200원" 형태로 변환
+    function won(n) {
+      return n.toLocaleString("ko-KR") + "원";
+    }
+
+    // ===== 카드 렌더링 =====
+    function renderCards() {
+      iceGrid.innerHTML = "";
+      iceCreams.forEach((ice) => {
+        const isSel = selected.has(ice.id);
+        const card = document.createElement("div");
+        card.className = "ice-card" + (isSel ? " selected" : "");
+        card.innerHTML =
+          '<div class="ice-emoji">' + ice.emoji + '</div>' +
+          '<div class="ice-name">' + ice.name + '</div>' +
+          '<div class="ice-info">' +
+            '<span class="price">' + won(ice.price) + '</span>' +
+            '<span class="meta">🔥 ' + ice.kcal + 'kcal · 🥤 ' + ice.volume + 'ml</span>' +
+          '</div>' +
+          '<button class="select-btn">' + (isSel ? '선택 취소' : '선택하기 +') + '</button>';
+        card.querySelector(".select-btn").onclick = () => toggleSelect(ice.id);
+        iceGrid.appendChild(card);
+      });
+    }
+
+    // ===== 선택 / 취소 토글 =====
+    function toggleSelect(id) {
+      if (selected.has(id)) {
+        selected.delete(id);
+      } else {
+        selected.add(id);
+      }
+      renderCards();
+      renderCart();
+    }
+
+    // ===== 우측 선택 목록 렌더링 =====
+    function renderCart() {
+      cartList.innerHTML = "";
+
+      if (selected.size === 0) {
+        cartList.innerHTML = '<li class="cart-empty">아직 선택한 아이스크림이 없어요 🍦</li>';
+      } else {
+        iceCreams
+          .filter((ice) => selected.has(ice.id))
+          .forEach((ice) => {
+            const li = document.createElement("li");
+            li.className = "cart-item";
+            li.innerHTML =
+              '<span class="ci-emoji">' + ice.emoji + '</span>' +
+              '<div class="ci-body">' +
+                '<div class="ci-name">' + ice.name + '</div>' +
+                '<div class="ci-price">' + won(ice.price) + '</div>' +
+              '</div>' +
+              '<button class="ci-remove" title="선택 취소">×</button>';
+            li.querySelector(".ci-remove").onclick = () => toggleSelect(ice.id);
+            cartList.appendChild(li);
+          });
+      }
+
+      // 총 가격 계산
+      const total = iceCreams
+        .filter((ice) => selected.has(ice.id))
+        .reduce((sum, ice) => sum + ice.price, 0);
+
+      totalPriceEl.textContent = won(total);
+      countLine.textContent = "선택한 아이스크림 " + selected.size + "개";
+    }
+
+    // ===== 전체 선택 취소 =====
+    function clearAll() {
+      if (selected.size === 0) return;
+      selected.clear();
+      renderCards();
+      renderCart();
+    }
+
+    // 초기 렌더링
+    renderCards();
+    renderCart();
+  </script>
+</body>
+</html>

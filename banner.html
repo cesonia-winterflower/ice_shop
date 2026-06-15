@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이스 샵 - 배너</title>
+  <style>
+    /* ===== 기본 리셋 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --mint: #b8f1ec;       /* 민트 */
+      --strawberry: #ffc1d8; /* 딸기 */
+      --vanilla: #fff4d6;    /* 바닐라 */
+      --blueberry: #c9d8ff;  /* 블루베리 */
+      --choco: #8a5a44;      /* 초코 (포인트 텍스트) */
+      --sky: #eafcff;        /* 시원한 하늘색 배경 */
+    }
+
+    body {
+      font-family: "Pretendard", "Segoe UI", "맑은 고딕", sans-serif;
+      /* 헤더와 어울리는 시원한 그라데이션 배경 */
+      background: linear-gradient(160deg, var(--sky) 0%, #ffffff 60%);
+      min-height: 100vh;
+      color: var(--choco);
+      padding-top: 28px;
+    }
+
+    /* ===== 배너(캐러셀) ===== */
+    .banner {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      padding: 0 40px;
+    }
+
+    .carousel {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(140, 190, 210, 0.3);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 48px 56px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      min-height: 320px;
+    }
+
+    /* 슬라이드별 파스텔 배경 (헤더 색감과 통일) */
+    .slide.new      { background: linear-gradient(120deg, #ffd9e8 0%, #fff4d6 100%); }
+    .slide.popular  { background: linear-gradient(120deg, #d4f3ef 0%, #c9d8ff 100%); }
+    .slide.event    { background: linear-gradient(120deg, #fff0c2 0%, #ffd0e4 60%, #c5e9ff 100%); }
+
+    .slide-visual {
+      font-size: 130px;
+      line-height: 1;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    .slide-body { flex: 1; }
+
+    .slide-tag {
+      display: inline-block;
+      background: #ffffff;
+      color: #ff7eb3;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 8px rgba(255, 150, 190, 0.25);
+    }
+
+    .slide-body h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-body p {
+      font-size: 16px;
+      color: #6f8a98;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* 인기 아이스크림 가격/생김새 카드들 */
+    .ice-cards {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ice-card {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: center;
+      min-width: 100px;
+      box-shadow: 0 4px 10px rgba(150, 190, 210, 0.2);
+    }
+
+    .ice-card .face { font-size: 40px; }
+    .ice-card .name { font-weight: 700; font-size: 14px; margin: 6px 0 2px; }
+    .ice-card .price { color: #ff7eb3; font-weight: 800; font-size: 15px; }
+
+    /* 가격 강조 (신상/할인) */
+    .price-line { font-size: 22px; font-weight: 800; color: var(--choco); }
+    .price-line .old {
+      color: #b0b0b0;
+      text-decoration: line-through;
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    .price-line .new { color: #ff5b9c; }
+
+    .price-line .save-badge {
+      display: inline-block;
+      margin-left: 8px;
+      background: #ffe3ef;
+      color: #ff5b9c;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 14px;
+    }
+
+    .slide-btn {
+      margin-top: 18px;
+      border: none;
+      background: linear-gradient(135deg, #ff9ac1, #7fd8e6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 11px 26px;
+      border-radius: 26px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(255, 150, 190, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .slide-btn:hover { transform: translateY(-2px) scale(1.03); }
+
+    /* 좌우 화살표 */
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: #ff7eb3;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      transition: background 0.2s ease;
+      z-index: 5;
+    }
+    .arrow:hover { background: #fff; }
+    .arrow.prev { left: 16px; }
+    .arrow.next { right: 16px; }
+
+    /* 인디케이터 (점) */
+    .dots {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 5;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .dot.active { background: #ff7eb3; transform: scale(1.25); }
+
+    /* ===== 이벤트 추천 조합 ===== */
+    .combo-section {
+      max-width: 1200px;
+      margin: 30px auto 60px;
+      padding: 0 40px;
+    }
+    .combo-section h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .combo-section .combo-sub {
+      color: #7a99a8;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .combo-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(150, 190, 210, 0.22);
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .combo-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--mint);
+    }
+    .combo-card .combo-emojis { font-size: 38px; margin-bottom: 10px; }
+    .combo-card .combo-name { font-weight: 800; font-size: 17px; margin-bottom: 6px; }
+    .combo-card .combo-desc { font-size: 14px; color: #7a99a8; margin-bottom: 12px; line-height: 1.5; }
+    .combo-card .combo-price .old {
+      color: #b0b0b0; text-decoration: line-through; font-size: 14px; margin-right: 8px;
+    }
+    .combo-card .combo-price .new { color: #ff5b9c; font-weight: 800; font-size: 19px; }
+    .combo-card .save-badge {
+      display: inline-block;
+      margin-left: 8px;
+      background: #ffe3ef;
+      color: #ff5b9c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* 반응형 */
+    @media (max-width: 860px) {
+      .slide { flex-direction: column; text-align: center; padding: 36px 24px; }
+      .slide-visual { font-size: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== 배너 (자동 슬라이드 캐러셀) ===== -->
+  <section class="banner">
+    <div class="carousel">
+      <div class="slides" id="slides">
+
+        <!-- 슬라이드 1: 신상 아이스크림 광고 -->
+        <div class="slide new">
+          <div class="slide-visual">🍦</div>
+          <div class="slide-body">
+            <span class="slide-tag">✨ NEW 신상품</span>
+            <h2>구름솜사탕 소프트콘</h2>
+            <p>입에서 사르르 녹는 구름처럼 부드러운 신상 소프트콘!<br>달콤한 솜사탕 향이 더위를 싹 날려줘요.</p>
+            <div class="price-line"><span class="new">3,800원</span></div>
+            <button class="slide-btn">신상품 보러가기 🍦</button>
+          </div>
+        </div>
+
+        <!-- 슬라이드 2: 기존 인기 아이스크림 광고 (생김새 + 가격) -->
+        <div class="slide popular">
+          <div class="slide-visual">🍨</div>
+          <div class="slide-body">
+            <span class="slide-tag">🔥 인기 BEST</span>
+            <h2>변함없는 인기 메뉴 TOP 3</h2>
+            <p>아이스 샵 단골손님들이 가장 사랑하는 스테디셀러를 만나보세요!</p>
+            <div class="ice-cards">
+              <div class="ice-card">
+                <div class="face">🍫</div>
+                <div class="name">초코퐁당</div>
+                <div class="price">3,200원</div>
+              </div>
+              <div class="ice-card">
+                <div class="face">🍓</div>
+                <div class="name">딸기우유바</div>
+                <div class="price">2,800원</div>
+              </div>
+              <div class="ice-card">
+                <div class="face">🍃</div>
+                <div class="name">민트초코컵</div>
+                <div class="price">3,500원</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 슬라이드 3: 3종 이상 구매 할인 이벤트 -->
+        <div class="slide event">
+          <div class="slide-visual">🎉</div>
+          <div class="slide-body">
+            <span class="slide-tag">🎁 EVENT 할인</span>
+            <h2>3종류 이상 구매하면 20% 할인!</h2>
+            <p>좋아하는 아이스크림을 골라 담아보세요.<br>3개 이상 함께 구매하면 자동으로 할인이 적용돼요!</p>
+            <div class="price-line">
+              <span class="old">9,500원</span>
+              <span class="new">7,600원</span>
+              <span class="save-badge">1,900원 할인 🎈</span>
+            </div>
+            <button class="slide-btn">이벤트 참여하기 🎉</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 좌우 화살표 -->
+      <button class="arrow prev" onclick="moveSlide(-1)" aria-label="이전">‹</button>
+      <button class="arrow next" onclick="moveSlide(1)" aria-label="다음">›</button>
+
+      <!-- 인디케이터 -->
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- ===== 이벤트 추천 아이스크림 조합 ===== -->
+  <section class="combo-section">
+    <h3>🍧 이벤트 추천 조합 (3종 세트)</h3>
+    <p class="combo-sub">3종류 이상 구매 시 20% 할인! 아래 추천 조합으로 더 알뜰하게 즐겨보세요.</p>
+    <div class="combo-grid">
+
+      <div class="combo-card">
+        <div class="combo-emojis">🍫🍓🍃</div>
+        <div class="combo-name">달콤상큼 베스트 세트</div>
+        <div class="combo-desc">초코퐁당 + 딸기우유바 + 민트초코컵<br>인기 1·2·3위를 한 번에!</div>
+        <div class="combo-price">
+          <span class="old">9,500원</span>
+          <span class="new">7,600원</span>
+          <span class="save-badge">20% ↓</span>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-emojis">🍦🍨🍧</div>
+        <div class="combo-name">시원시원 쿨링 세트</div>
+        <div class="combo-desc">구름솜사탕콘 + 초코퐁당 + 빙수컵<br>더위 사냥용 조합!</div>
+        <div class="combo-price">
+          <span class="old">10,500원</span>
+          <span class="new">8,400원</span>
+          <span class="save-badge">20% ↓</span>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-emojis">🍓🍒🍑</div>
+        <div class="combo-name">과일파티 세트</div>
+        <div class="combo-desc">딸기우유바 + 체리소르베 + 복숭아바<br>상큼함이 가득!</div>
+        <div class="combo-price">
+          <span class="old">8,900원</span>
+          <span class="new">7,120원</span>
+          <span class="save-badge">20% ↓</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    /* ===== 배너 캐러셀 (시간 경과에 따라 옆으로 자동 슬라이드) ===== */
+    const slidesEl = document.getElementById("slides");
+    const totalSlides = slidesEl.children.length;
+    const dotsEl = document.getElementById("dots");
+    let current = 0;
+    let autoTimer = null;
+
+    // 인디케이터(점) 생성
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("span");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.onclick = () => goToSlide(i);
+      dotsEl.appendChild(dot);
+    }
+    const dots = dotsEl.querySelectorAll(".dot");
+
+    function render() {
+      slidesEl.style.transform = "translateX(-" + current * 100 + "%)";
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+    }
+
+    function goToSlide(index) {
+      current = (index + totalSlides) % totalSlides;
+      render();
+      restartAuto();
+    }
+
+    function moveSlide(step) {
+      goToSlide(current + step);
+    }
+
+    // 4초마다 다음 슬라이드로 자동 전환
+    function startAuto() {
+      autoTimer = setInterval(() => {
+        current = (current + 1) % totalSlides;
+        render();
+      }, 4000);
+    }
+
+    function restartAuto() {
+      clearInterval(autoTimer);
+      startAuto();
+    }
+
+    startAuto();
+
+    // 마우스를 올리면 자동 슬라이드 일시정지 (천천히 구경하라고)
+    document.querySelector(".carousel").addEventListener("mouseenter", () => clearInterval(autoTimer));
+    document.querySelector(".carousel").addEventListener("mouseleave", startAuto);
+  </script>
+</body>
+</html>

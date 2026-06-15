@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아이스 샵 - 푸터</title>
+  <style>
+    /* ===== 기본 리셋 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --mint: #b8f1ec;
+      --strawberry: #ffc1d8;
+      --footer-bg: #2b2b3a;     /* 짙은 남색 회색 (공적인 느낌) */
+      --footer-bg2: #232330;    /* 더 짙은 하단부 */
+      --footer-text: #c7c7d4;   /* 본문 텍스트 (차분한 회색) */
+      --footer-muted: #8a8a9c;  /* 흐린 보조 텍스트 */
+      --footer-line: #3d3d4f;   /* 구분선 */
+    }
+
+    body {
+      font-family: "Pretendard", "Segoe UI", "맑은 고딕", sans-serif;
+      background: #eafcff; /* 위쪽 콘텐츠 영역과의 대비를 보여주기 위한 데모 배경 */
+      min-height: 100vh;
+    }
+
+    /* 데모용: 푸터 위 여백 안내 */
+    .demo-note {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+      text-align: center;
+      color: #7a99a8;
+      font-size: 15px;
+    }
+
+    /* ===== 푸터 전체 ===== */
+    footer {
+      background: linear-gradient(180deg, var(--footer-bg) 0%, var(--footer-bg2) 100%);
+      color: var(--footer-text);
+      padding: 50px 0 24px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* 상단: 로고 + 메뉴 컬럼들 */
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--footer-line);
+    }
+
+    /* 브랜드 영역 */
+    .footer-brand .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .footer-brand .brand-slogan {
+      color: var(--footer-muted);
+      font-size: 13px;
+    }
+
+    /* 각 컬럼 제목 */
+    .footer-col h4 {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 9px; }
+
+    /* 클릭 가능한 링크 */
+    .footer-col a {
+      color: var(--footer-text);
+      text-decoration: none;
+      transition: color 0.18s ease, padding-left 0.18s ease;
+      position: relative;
+    }
+    .footer-col a:hover {
+      color: #fff;
+      padding-left: 4px;
+    }
+    /* 개인정보처리방침은 강조 */
+    .footer-col a.privacy { font-weight: 700; color: #e7e7f0; }
+
+    /* 고객센터 영역 */
+    .cs-phone {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .cs-hours {
+      color: var(--footer-muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .cs-btn {
+      display: inline-block;
+      border: 1px solid var(--footer-line);
+      color: var(--footer-text);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .cs-btn:hover { background: #353548; border-color: #50506a; }
+
+    /* SNS 아이콘 링크 */
+    .sns-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .sns-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #353548;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .sns-links a:hover {
+      transform: translateY(-3px);
+      background: #45455c;
+    }
+    .sns-links .label { display: none; }
+
+    /* 회사 정보 (하단) */
+    .footer-company {
+      padding: 24px 0 10px;
+      color: var(--footer-muted);
+      font-size: 13px;
+    }
+    .footer-company .company-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-bottom: 8px;
+    }
+    .footer-company .company-row span { white-space: nowrap; }
+    .footer-company .company-row b { color: var(--footer-text); font-weight: 600; }
+
+    /* 정책 링크 + 카피라이트 */
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--footer-line);
+      margin-top: 12px;
+    }
+    .policy-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .policy-links a {
+      color: var(--footer-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.18s ease;
+    }
+    .policy-links a:hover { color: #fff; }
+    .policy-links a.privacy { color: #e7e7f0; font-weight: 700; }
+    .copyright { color: var(--footer-muted); font-size: 13px; }
+
+    /* 반응형 */
+    @media (max-width: 860px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 데모용 안내 (실제 합칠 때는 삭제) -->
+  <p class="demo-note">⬇️ 페이지 맨 아래 푸터입니다. (위쪽은 콘텐츠 영역 자리)</p>
+
+  <!-- ===== 푸터 ===== -->
+  <footer>
+    <div class="footer-inner">
+
+      <!-- 상단: 브랜드 + 메뉴 + 고객센터 -->
+      <div class="footer-top">
+
+        <!-- 브랜드 -->
+        <div class="footer-brand">
+          <div class="brand-name">🍦 아이스 샵</div>
+          <p class="brand-slogan">더운 날씨를 시원하게 식혀주는<br>유기농 아이스크림 전문점</p>
+          <div class="sns-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" title="인스타그램">📷<span class="label">인스타그램</span></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" title="유튜브">▶️<span class="label">유튜브</span></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" title="트위터">🐦<span class="label">트위터</span></a>
+          </div>
+        </div>
+
+        <!-- 메뉴 바로가기 -->
+        <div class="footer-col">
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="#menu">아이스크림 메뉴</a></li>
+            <li><a href="#event">이벤트</a></li>
+            <li><a href="#best">이달의 베스트</a></li>
+            <li><a href="#store">매장 찾기</a></li>
+          </ul>
+        </div>
+
+        <!-- 이용 안내 -->
+        <div class="footer-col">
+          <h4>이용 안내</h4>
+          <ul>
+            <li><a href="#notice">공지사항</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+            <li><a href="#terms">이용약관</a></li>
+            <li><a href="#privacy" class="privacy">개인정보처리방침</a></li>
+          </ul>
+        </div>
+
+        <!-- 고객센터 -->
+        <div class="footer-col">
+          <h4>고객센터</h4>
+          <div class="cs-phone">📞 1588-0209</div>
+          <p class="cs-hours">
+            평일 09:00 ~ 18:00<br>
+            (점심 12:00 ~ 13:00 / 주말·공휴일 휴무)
+          </p>
+          <a href="#cs" class="cs-btn">1:1 문의하기 →</a>
+        </div>
+
+      </div>
+
+      <!-- 하단: 가상 회사 정보 -->
+      <div class="footer-company">
+        <div class="company-row">
+          <span><b>상호명</b> (주)아이스 샵</span>
+          <span><b>대표자</b> 김아이스</span>
+          <span><b>사업자등록번호</b> 123-45-67890</span>
+        </div>
+        <div class="company-row">
+          <span><b>주소</b> 서울특별시 강남구 테헤란로 123, 아이스타워 5층</span>
+          <span><b>이메일</b> help@iceshop.co.kr</span>
+        </div>
+        <div class="company-row">
+          <span><b>통신판매업신고</b> 제2026-서울강남-0209호</span>
+        </div>
+      </div>
+
+      <!-- 정책 링크 + 카피라이트 -->
+      <div class="footer-bottom">
+        <div class="policy-links">
+          <a href="#terms">이용약관</a>
+          <a href="#privacy" class="privacy">개인정보처리방침</a>
+          <a href="#youth">청소년보호정책</a>
+          <a href="#cs">고객센터</a>
+        </div>
+        <div class="copyright">© 2026 ICE SHOP. All rights reserved.</div>
+      </div>
+
+    </div>
+  </footer>
+</body>
+</html>
